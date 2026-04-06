@@ -1,0 +1,13 @@
+Tout d’abord, un bug critique apparaît dans la comparaison des chaînes de caractères. Le code utilise l’opérateur == pour comparer des chaînes, ce qui compare les références mémoire au lieu du contenu. Cela peut entraîner des résultats incorrects même si les valeurs sont identiques. Il est donc nécessaire d’utiliser la méthode .equals(), et de préférence sous la forme "player1".equals(playerName) afin d’éviter les erreurs en cas de valeur nulle.
+
+Ensuite, un autre problème concerne l’utilisation des noms des joueurs. Bien que les variables player1Name et player2Name soient initialisées dans le constructeur, elles ne sont jamais utilisées dans la méthode getScore(). À la place, des valeurs fixes comme "player1" et "player2" sont retournées, ce qui rend le code incohérent. Il serait plus pertinent d’utiliser les noms réellement fournis lors de l’instanciation de l’objet.
+
+Par ailleurs, la gestion du score en cas d’égalité manque de clarté. Lorsque les deux joueurs atteignent au moins trois points, le programme retourne "Deuce", ce qui est correct selon les règles du tennis. Cependant, cette logique n’est pas explicitement commentée, ce qui peut rendre la compréhension du code plus difficile pour un lecteur. L’ajout d’un commentaire explicatif améliorerait la lisibilité.
+
+Du point de vue de la conception, la méthode getScore() est trop complexe. Elle gère plusieurs cas différents (égalité, avantage ou victoire, score normal) dans un seul bloc, ce qui nuit à la lisibilité et à la maintenabilité. Il serait préférable de la diviser en plusieurs méthodes plus petites et spécialisées, comme getEqualScore(), getEndGameScore() et getNormalScore().
+
+De plus, l’utilisation d’une boucle pour construire le score rend le code inutilement compliqué. Une approche plus simple consisterait à utiliser une méthode de conversion pour chaque score et à concaténer directement les résultats.
+
+Le nommage des variables pose également problème. Des noms comme m_score1 ou m_score2 ne respectent pas les conventions Java, qui privilégient des noms clairs et explicites comme player1Score et player2Score. Cela améliorerait la lisibilité globale du code.
+
+Enfin, plusieurs améliorations peuvent être proposées. Il serait judicieux de centraliser les libellés des scores ("Love", "Fifteen", "Thirty", "Forty") dans un tableau afin d’éviter la duplication. De plus, la méthode wonPoint() ne valide pas les entrées et incrémente automatiquement le score du deuxième joueur si le nom ne correspond pas, ce qui peut entraîner des erreurs. Une validation explicite des noms des joueurs permettrait de sécuriser le comportement du programme
